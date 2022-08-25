@@ -107,6 +107,9 @@ class ShipmentObserver
                             ->forceDelete();
         }
 
+        if ($entity->shipany)
+            $entity->shipany->delete();
+
         if (!config('wk-shipment.soft_delete')) {
             $entity->forceDelete();
         }
@@ -131,6 +134,7 @@ class ShipmentObserver
      */
     public function restored($entity)
     {
-        //
+        if ($entity->shipany)
+            $entity->shipany->restore();
     }
 }
